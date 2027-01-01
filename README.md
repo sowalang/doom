@@ -41,10 +41,12 @@ sowa test
 python3 -I dane/wytnij.py freedoom1.wad E1M1 e1m1.wad
 ```
 
-Licencje silnika i danych są w [LICENSE](LICENSE).
-
 ## Czego nie ma
 
 - Potworów, broni i strzelania.
 - Dźwięku.
 - Innych map i zapisu gry.
+
+## Licencja
+
+Gra jest na licencji [MIT](LICENSE). W tym samym pliku są licencje silnika blooddoom, z którego przepisane jest rysowanie, i danych z Freedoom.
