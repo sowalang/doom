@@ -1,6 +1,6 @@
 # Porównanie z Bloodem
 
-[blooddoom](https://github.com/ilyasakin/blooddoom/tree/812402b08b3be67482c71e480f7e98488e7f8d77) to silnik Dooma napisany w języku [Blood](https://github.com/anomalyco/blood). Rysowanie w tym przykładzie jest z niego przepisane, więc oba programy wykonują tę samą pracę.
+[blooddoom](https://github.com/ilyasakin/blooddoom/tree/812402b08b3be67482c71e480f7e98488e7f8d77) to silnik Dooma napisany w języku [Blood](https://github.com/anomalyco/blood). Rysowanie w tej grze jest z niego przepisane, więc oba programy wykonują tę samą pracę.
 
 W skrócie:
 
@@ -39,7 +39,7 @@ Pamięć to „peak memory footprint” z `/usr/bin/time -l`. Plik programu w So
 
 Dzień wcześniej ta sama gra w Sowie rysowała klatkę w 0,144 ms, startowała w 25 ms i zajmowała 70–86 MB. Pomogły:
 
-- kompilator, który sprawdza zakres liczników raz przed pętlą, a przepisanie kawałka listy zamienia na jedno kopiowanie ([jak to działa](../../../docs/kompilacja.md#pętle-po-listach)),
+- kompilator, który sprawdza zakres liczników raz przed pętlą, a przepisanie kawałka listy zamienia na jedno kopiowanie ([jak to działa](https://github.com/marcin/sowa/blob/main/docs/kompilacja.md#pętle-po-listach)),
 - rosnące listy, które biorą miejsce zwolnione wcześniej przez program, zamiast prosić system o nowe; to stąd brały się dziesiątki megabajtów,
 - okno, które ładuje się dopiero przy pierwszym obrazie,
 - w samej grze: granice kolumn w `Bytes`, czyli po jednym bajcie zamiast ośmiu, i miejsce na wszystkie tekstury przygotowane raz.
@@ -62,22 +62,22 @@ Mediana czasu całego polecenia. „Po zmianie” znaczy: zmieniona ta sama licz
 
 ## Jak powtórzyć
 
-Sowa, z katalogu głównego repozytorium:
+Sowa:
 
 ```sh
-compiler/target/release/sowa build examples/doom
-time examples/doom/.sowa/app_rs tour 1
-time examples/doom/.sowa/app_rs tour 5
-time examples/doom/.sowa/app_rs start   # nieznany argument: tylko wczytanie i komunikat
+sowa build
+time .sowa/app_rs tour 1
+time .sowa/app_rs tour 5
+time .sowa/app_rs start   # nieznany argument: tylko wczytanie i komunikat
 ```
 
 Blood: w `blooddoom` trzeba podmienić `cli/src/main.blood` na [dane/pomiar.blood](../dane/pomiar.blood) i usunąć wywołanie `draw_status_bar` z `render_frame_full` w `core/src/renderer.blood`. Potem:
 
 ```sh
 blood build blooddoom.cli.main --release -o pomiar
-time ./pomiar examples/doom/impl/data/e1m1.wad examples/doom/impl/data/route.txt 1
-time ./pomiar examples/doom/impl/data/e1m1.wad examples/doom/impl/data/route.txt 5
-time ./pomiar examples/doom/impl/data/e1m1.wad examples/doom/impl/data/route.txt 0
+time ./pomiar impl/data/e1m1.wad impl/data/route.txt 1
+time ./pomiar impl/data/e1m1.wad impl/data/route.txt 5
+time ./pomiar impl/data/e1m1.wad impl/data/route.txt 0
 ```
 
 Sumy klatek wypisują `app_rs sums 1` i `pomiar … 1 sums`.
