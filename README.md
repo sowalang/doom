@@ -4,7 +4,7 @@ Chodzenie po mapie z Dooma w prawdziwym oknie: ściany z teksturami, drzwi, wind
 
 ![Okno gry: brama z niebieskimi krzyżami, trawa i mury, a na dole pasek z życiem, liczbą rzeczy, sekretami, kluczem i czasem](widok.png)
 
-Rysowanie jest przepisane z [blooddoom](https://github.com/ilyasakin/blooddoom/tree/812402b08b3be67482c71e480f7e98488e7f8d77), silnika Dooma w języku Blood, na [Sowę](https://github.com/marcin/sowa). Oba programy rysują te same klatki co do punktu, więc da się uczciwie porównać ich szybkość: [docs/porownanie.md](docs/porownanie.md).
+Rysowanie jest przepisane z [blooddoom](https://github.com/ilyasakin/blooddoom/tree/812402b08b3be67482c71e480f7e98488e7f8d77), silnika Dooma w języku Blood, na [Sowę](https://github.com/sowalang/sowa). Oba programy rysują te same klatki co do punktu, więc da się uczciwie porównać ich szybkość: [docs/porownanie.md](docs/porownanie.md).
 
 Ten projekt pokazuje:
 
@@ -15,7 +15,7 @@ Ten projekt pokazuje:
 
 ## Uruchomienie
 
-Potrzebny jest [kompilator Sowy](https://github.com/marcin/sowa/blob/main/compiler/README.md).
+Potrzebny jest [kompilator Sowy](https://github.com/sowalang/sowa/blob/main/compiler/README.md).
 
 ```sh
 sowa build
