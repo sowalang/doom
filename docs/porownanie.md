@@ -39,7 +39,7 @@ Pamięć to „peak memory footprint” z `/usr/bin/time -l`. Plik programu w So
 
 Dzień wcześniej ta sama gra w Sowie rysowała klatkę w 0,144 ms, startowała w 25 ms i zajmowała 70–86 MB. Pomogły:
 
-- kompilator, który sprawdza zakres liczników raz przed pętlą, a przepisanie kawałka listy zamienia na jedno kopiowanie ([jak to działa](https://github.com/sowalang/sowa/blob/main/docs/kompilacja.md#pętle-po-listach)),
+- kompilator, który sprawdza zakres liczników raz przed pętlą, a przepisanie kawałka listy zamienia na jedno kopiowanie ([jak to działa](https://github.com/sowalang/sowa/blob/main/docs/compilation.md#pętle-po-listach)),
 - rosnące listy, które biorą miejsce zwolnione wcześniej przez program, zamiast prosić system o nowe; to stąd brały się dziesiątki megabajtów,
 - okno, które ładuje się dopiero przy pierwszym obrazie,
 - w samej grze: granice kolumn w `Bytes`, czyli po jednym bajcie zamiast ośmiu, i miejsce na wszystkie tekstury przygotowane raz.
