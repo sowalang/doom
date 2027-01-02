@@ -1,6 +1,6 @@
 # doom
 
-Chodzenie po mapie z Dooma w prawdziwym oknie: ściany z teksturami, drzwi, windy, przełączniki, niebieski klucz, sekrety i wyjście. Potworów i broni nie ma. Działa na razie tylko na macOS.
+Chodzenie po mapie z Dooma w prawdziwym oknie: ściany z teksturami, drzwi, windy, przełączniki, niebieski klucz, sekrety i wyjście. Potworów i broni nie ma. Działa na macOS i na Linuksie.
 
 ![Okno gry: brama z niebieskimi krzyżami, trawa i mury, a na dole pasek z życiem, liczbą rzeczy, sekretami, kluczem i czasem](widok.png)
 
@@ -15,7 +15,7 @@ Ten projekt pokazuje:
 
 ## Uruchomienie
 
-Potrzebny jest [kompilator Sowy](https://github.com/sowalang/sowa/blob/main/compiler/README.md).
+Potrzebny jest [kompilator Sowy](https://github.com/sowalang/sowa/blob/main/compiler/README.md), a na Linuksie w wersji nowszej niż 0.3.4. Okno na Linuksie działa przez X11, a na Waylandzie przez XWayland.
 
 ```sh
 sowa build
